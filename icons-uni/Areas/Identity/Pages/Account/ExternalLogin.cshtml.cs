@@ -16,9 +16,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
-using icons-uni.Data;
+using icons_uni.Data;
 
-namespace icons-uni.Areas.Identity.Pages.Account;
+namespace icons_uni.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
 public class ExternalLoginModel : PageModel

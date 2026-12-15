@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using icons-uni.Data;
+using icons_uni.Data;
 
-namespace icons-uni.Areas.Identity.Pages.Account.Manage;
+namespace icons_uni.Areas.Identity.Pages.Account.Manage;
 
 public class SetPasswordModel : PageModel
 {

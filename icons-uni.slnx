@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="icons-uni.Core/icons-uni.Core.csproj" Id="4bde1745-9b41-4787-8d18-0fee13a2d268" />
+  <Project Path="icons-uni.Data/icons-uni.Data.csproj" Id="0cba6a5e-5be3-46cb-b36c-0f233e3bd5dd" />
   <Project Path="icons-uni/icons-uni.csproj" />
 </Solution>

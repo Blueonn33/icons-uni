@@ -9,8 +9,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using icons-uni.Data;
-namespace icons-uni.Areas.Identity.Pages.Account;
+using icons_uni.Data;
+namespace icons_uni.Areas.Identity.Pages.Account;
 
 public class ConfirmEmailChangeModel : PageModel
 {
