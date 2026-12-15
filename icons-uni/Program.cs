@@ -1,4 +1,5 @@
 using icons_uni.Data;
+using icons_uni.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace icons_uni

@@ -1,13 +1,10 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
-using System.Threading.Tasks;
+using icons_uni.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Logging;
-using icons_uni.Data;
 
 namespace icons_uni.Areas.Identity.Pages.Account.Manage;
 
@@ -32,7 +29,10 @@ public class ResetAuthenticatorModel : PageModel
     ///     directly from your code. This API may change or be removed in future releases.
     /// </summary>
     [TempData]
-    public string? StatusMessage { get; set; }
+    public string? StatusMessage
+    {
+        get; set;
+    }
 
     public async Task<IActionResult> OnGet()
     {
