@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using icons_uni.Data.Common.Interfaces;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using icons_uni.Data.Common.Interfaces;
 using static icons_uni.Data.Constants.ApplicationConstants;
 
 namespace icons_uni.Data.Models
@@ -33,6 +33,12 @@ namespace icons_uni.Data.Models
             get;
             set;
         } = null!;
+
+        [Range(1, 5)]
+        public decimal Rating
+        {
+            get; set;
+        }
 
         [ForeignKey(nameof(User))]
         public string UserId
