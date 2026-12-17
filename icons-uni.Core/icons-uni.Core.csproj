@@ -11,4 +11,9 @@
     <ProjectReference Include="..\icons-uni.Data\icons-uni.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTO\Icons\Request\" />
+    <Folder Include="DTO\Reviews\Request\" />
+  </ItemGroup>
+
 </Project>
