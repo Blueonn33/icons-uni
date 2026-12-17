@@ -1,4 +1,8 @@
+using icons_uni.Core.Contracts;
+using icons_uni.Core.Services;
 using icons_uni.Data;
+using icons_uni.Data.Common;
+using icons_uni.Data.Common.Interfaces;
 using icons_uni.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +23,12 @@ namespace icons_uni
             builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            builder.Services.AddScoped<IIconRepository, IconRepository>();
+            builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
+            builder.Services.AddScoped<IIconService, IconService>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
 
             var app = builder.Build();
 
