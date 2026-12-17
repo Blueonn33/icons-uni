@@ -420,6 +420,32 @@ namespace icons_uni.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Reviews");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Comment = "Чудесна снимка",
+                            IconId = 1,
+                            Rating = 5,
+                            UserId = "a10da697-768a-4f6e-a33f-9334218d87d3"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Comment = "Става",
+                            IconId = 1,
+                            Rating = 4,
+                            UserId = "f19df750-f99b-4008-b404-7f03cf19e1eb"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comment = "Добра снимка",
+                            IconId = 2,
+                            Rating = 4,
+                            UserId = "f19df750-f99b-4008-b404-7f03cf19e1eb"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
