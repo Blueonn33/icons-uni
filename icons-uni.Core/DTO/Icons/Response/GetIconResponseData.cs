@@ -1,0 +1,34 @@
+﻿namespace icons_uni.Core.DTO.Icons.Response
+{
+    public class GetIconResponseData
+    {
+        public int Id
+        {
+            get; set;
+        }
+
+        public string Title
+        {
+            get;
+            set;
+        } = null!;
+
+        public string UserId
+        {
+            get;
+            set;
+        } = null!;
+
+        public string Username
+        {
+            get;
+            set;
+        } = null!;
+
+        public string UserProfilePic
+        {
+            get;
+            set;
+        } = null!;
+    }
+}
