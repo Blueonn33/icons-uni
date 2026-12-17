@@ -47,6 +47,29 @@ namespace icons_uni.Data.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "admin-role",
+                            ConcurrencyStamp = "admin-role-stamp",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "moderator-role",
+                            ConcurrencyStamp = "mod-role-stamp",
+                            Name = "Moderator",
+                            NormalizedName = "MODERATOR"
+                        },
+                        new
+                        {
+                            Id = "user-role",
+                            ConcurrencyStamp = "user-role-stamp",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -136,6 +159,23 @@ namespace icons_uni.Data.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "a10da697-768a-4f6e-a33f-9334218d87d3",
+                            RoleId = "admin-role"
+                        },
+                        new
+                        {
+                            UserId = "f19df750-f99b-4008-b404-7f03cf19e1eb",
+                            RoleId = "moderator-role"
+                        },
+                        new
+                        {
+                            UserId = "157dae29-a8cb-4f8a-a7a4-bc16a51c3cfb",
+                            RoleId = "user-role"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -232,6 +272,62 @@ namespace icons_uni.Data.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "a10da697-768a-4f6e-a33f-9334218d87d3",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "admin-con-stamp",
+                            Email = "nozell@gmail.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Nozel Silva",
+                            NormalizedEmail = "NOZELL@GMAIL.COM",
+                            NormalizedUserName = "NOZELL@GMAIL.COM",
+                            PasswordHash = "<HASH_FOR_NOZEL_123>",
+                            PhoneNumberConfirmed = false,
+                            ProfilePicUrl = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.fU9kF4nC0iojRC6UQHXTFAHaFC%3Fr%3D0%26pid%3DApi&f=1&ipt=0979ab3087aee80ca4420893f211bed296fc889d5ed4126bba4d6ba1237ba028&ipo=images",
+                            SecurityStamp = "admin-security-stamp",
+                            TwoFactorEnabled = false,
+                            UserName = "nozell@gmail.com"
+                        },
+                        new
+                        {
+                            Id = "f19df750-f99b-4008-b404-7f03cf19e1eb",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "mod-con-stamp",
+                            Email = "mvermillion1@gmail.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Mimosa Vermillion",
+                            NormalizedEmail = "MVERMILLION1@GMAIL.COM",
+                            NormalizedUserName = "MVERMILLION1@GMAIL.COM",
+                            PasswordHash = "<HASH_FOR_MIMOSA_123>",
+                            PhoneNumberConfirmed = false,
+                            ProfilePicUrl = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpapers.com%2Fimages%2Fhd%2Fmimosa-vermillion-anime-portrait-ethrnv1hg3ktjz6e.jpg&f=1&nofb=1&ipt=ee79ca92efb7b81fc43be93683bb949c1fbac64165b194fc078e385ce2a67cc3&ipo=images",
+                            SecurityStamp = "mod-security-stamp",
+                            TwoFactorEnabled = false,
+                            UserName = "mvermillion1@gmail.com"
+                        },
+                        new
+                        {
+                            Id = "157dae29-a8cb-4f8a-a7a4-bc16a51c3cfb",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "user-con-stamp",
+                            Email = "nerozero@gmail.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Secre Swallowtail",
+                            NormalizedEmail = "NEROZERO@GMAIL.COM",
+                            NormalizedUserName = "NEROZERO@GMAIL.COM",
+                            PasswordHash = "<HASH_FOR_NERO_123>",
+                            PhoneNumberConfirmed = false,
+                            ProfilePicUrl = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.XL-tj5l4maurM2adRyt6sQAAAA%3Fr%3D0%26pid%3DApi&f=1&ipt=930b533b0d9c39b3066ce2de97a4765a20c852d2ebbc10d3ff31eaa452695630&ipo=images",
+                            SecurityStamp = "user-security-stamp",
+                            TwoFactorEnabled = false,
+                            UserName = "nerozero@gmail.com"
+                        });
                 });
 
             modelBuilder.Entity("icons_uni.Data.Models.Icon", b =>
