@@ -23,7 +23,6 @@ namespace icons_uni.Core.Services
 
             var icon = new Icon()
             {
-                Id = requestData.Id,
                 Title = requestData.Title,
                 Description = requestData.Description,
                 ImageUrl = requestData.ImageUrl,
