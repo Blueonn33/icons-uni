@@ -1,4 +1,5 @@
-﻿using icons_uni.Core.DTO.Icons.Response;
+﻿using icons_uni.Core.DTO.Icons.Request;
+using icons_uni.Core.DTO.Icons.Response;
 
 namespace icons_uni.Core.Contracts
 {
@@ -6,5 +7,8 @@ namespace icons_uni.Core.Contracts
     {
         Task<GetAllIconsResponseData> GetAllIconsAsync();
         Task<GetIconWithReviewsResponseData> GetIconWithReviewsByIdAsync(int id);
+        Task CreateIconAsync(AddIconRequestData requestData);
+        Task<bool> UpdateIconAsync(int id, UpdateIconRequestData requestData);
+        Task<bool> DeleteIconAsync(int id);
     }
 }

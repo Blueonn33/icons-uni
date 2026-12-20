@@ -1,12 +1,60 @@
 ﻿using icons_uni.Core.Contracts;
+using icons_uni.Core.DTO.Icons.Request;
 using icons_uni.Core.DTO.Icons.Response;
 using icons_uni.Core.DTO.Reviews.Response;
 using icons_uni.Data.Common.Interfaces;
+using icons_uni.Data.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace icons_uni.Core.Services
 {
-    public class IconService(IIconRepository iconRepository) : IIconService
+    public class IconService(
+        IIconRepository iconRepository,
+        UserManager<ApplicationUser> userManager) : IIconService
     {
+        public async Task CreateIconAsync(AddIconRequestData requestData)
+        {
+            var user = await userManager.FindByIdAsync(requestData.UserId);
+
+            if (user == null)
+            {
+                throw new KeyNotFoundException("Потребителят не съществува");
+            }
+
+            var icon = new Icon()
+            {
+                Id = requestData.Id,
+                Title = requestData.Title,
+                Description = requestData.Description,
+                ImageUrl = requestData.ImageUrl,
+                Rating = 0,
+                UserId = requestData.UserId
+            };
+
+            await iconRepository.AddAsync(icon);
+            await iconRepository.SaveAsync();
+        }
+
+        public async Task<bool> DeleteIconAsync(int id)
+        {
+            if (id <= 0)
+            {
+                return false;
+            }
+
+            var icon = await iconRepository.GetByIdAsync(id);
+
+            if (icon == null)
+            {
+                return false;
+            }
+
+            iconRepository.Delete(icon);
+            await iconRepository.SaveAsync();
+
+            return true;
+        }
+
         public async Task<GetAllIconsResponseData> GetAllIconsAsync()
         {
             var icons = await iconRepository.GetAllAsync();
@@ -58,6 +106,30 @@ namespace icons_uni.Core.Services
             };
 
             return data;
+        }
+
+        public async Task<bool> UpdateIconAsync(int id, UpdateIconRequestData requestData)
+        {
+            if (id <= 0)
+            {
+                return false;
+            }
+
+            var icon = await iconRepository.GetByIdAsync(id);
+
+            if (icon == null)
+            {
+                return false;
+            }
+
+            icon.ImageUrl = requestData.ImageUrl;
+            icon.Title = requestData.Title;
+            icon.Description = requestData.Description;
+
+            iconRepository.Update(icon);
+            await iconRepository.SaveAsync();
+
+            return true;
         }
     }
 }

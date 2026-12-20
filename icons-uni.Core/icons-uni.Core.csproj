@@ -12,7 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\Icons\Request\" />
     <Folder Include="DTO\Reviews\Request\" />
   </ItemGroup>
 
