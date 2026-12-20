@@ -15,7 +15,7 @@ namespace icons_uni.Core.DTO.Reviews.Response
             set;
         } = null!;
 
-        public ReviewRatingEnum Review
+        public ReviewRatingEnum Rating
         {
             get; set;
         }
