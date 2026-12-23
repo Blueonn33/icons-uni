@@ -10,6 +10,16 @@
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
+                <input asp-for="Input.ProfilePicUrl" type="url" class="form-control" aria-required="true" />
+                <label asp-for="Input.ProfilePicUrl">профилна снимка</label>
+                <span asp-validation-for="Input.ProfilePicUrl" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Name" class="form-control" aria-required="true" />
+                <label asp-for="Input.Name">име</label>
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
                 <input asp-for="Input.Email" class="form-control" aria-required="true" />
                 <label asp-for="Input.Email">email</label>
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
