@@ -1,0 +1,16 @@
+﻿.home-container {
+    background-image: url("/img/bg-kuchiki.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.home-name {
+    color: #54B4D3;
+    font-size: 4rem;
+    font-family: "McLaren", sans-serif;
+}
+.list-group-flush li {
+    color: white;
+    background-color: transparent;
+    font-size: 2rem;
+}
