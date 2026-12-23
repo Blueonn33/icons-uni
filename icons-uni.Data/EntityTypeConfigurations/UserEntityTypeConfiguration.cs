@@ -26,7 +26,7 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 EmailConfirmed = true,
                 SecurityStamp = "admin-security-stamp",
                 ConcurrencyStamp = "admin-con-stamp",
-                PasswordHash = "<HASH_FOR_NOZEL_123>"
+                PasswordHash = "AQAAAAIAAYagAAAAEJD5b/w0PIwqW4Bi4N2tw1RQBS/naDJ1z5SpXhblggV8XGZFaX2eH3tA1uAchBHmUQ=="
             };
 
             var user2 = new ApplicationUser
@@ -41,7 +41,7 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 EmailConfirmed = true,
                 SecurityStamp = "mod-security-stamp",
                 ConcurrencyStamp = "mod-con-stamp",
-                PasswordHash = "<HASH_FOR_MIMOSA_123>"
+                PasswordHash = "AQAAAAIAAYagAAAAEJleqgrV4NJ0XId+0qPG8FzRiQXIZVmydBxqnlxv3OCRPOzwm2k5mAqlM5u0gsPhOA=="
             };
 
             var user3 = new ApplicationUser
@@ -56,7 +56,7 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 EmailConfirmed = true,
                 SecurityStamp = "user-security-stamp",
                 ConcurrencyStamp = "user-con-stamp",
-                PasswordHash = "<HASH_FOR_NERO_123>"
+                PasswordHash = "AQAAAAIAAYagAAAAEF+cmX36d6mH5SlI9JyEnzR+Bd2Ics1onJ6fugnKCfJnbRy69QrJ7+FCMpVSEoJfCw=="
             };
 
             users.AddRange(user1, user2, user3);
