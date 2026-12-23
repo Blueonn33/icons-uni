@@ -1,0 +1,7 @@
+﻿.register-img {
+    height: 100vh;
+}
+
+body {
+    background: conic-gradient(from 0deg, #f4ecdd, #a86945 100%);
+}
