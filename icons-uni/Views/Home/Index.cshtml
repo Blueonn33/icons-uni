@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<Top3IconsViewModel>;
+@{
     ViewData["Title"] = "Начална страница";
 }
 
@@ -19,6 +20,12 @@
         <div class="col-12 col-md-6">
             <img src="~/img/kuchiki.png" class="img-fluid"/>
         </div>
+    </div>
+    <div class="row">
+        @foreach (var icon in Model)
+        {
+            <partial name="_IconPartialView" model="icon"/>
+        }
     </div>
 </div>
 
