@@ -4,6 +4,7 @@ namespace icons_uni.Data.Common.Interfaces
 {
     public interface IIconRepository : IRepository<Icon>
     {
+        Task<IEnumerable<Icon>> GetTop3IconsAsync();
         Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId);
         Task<Icon> GetIconWithReviewsByIdAsync(int id);
     }
