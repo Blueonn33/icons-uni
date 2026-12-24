@@ -1,5 +1,18 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<Top3IconsViewModel>
+
 @{
+    ViewData["Title"] = "Икони";
+}
+
+<div class="row container-fluid">
+    <div class="my-5 d-flex flex-wrap justify-content-center gap-5">
+        @foreach (var icon in Model)
+        {
+            <partial name="_IconPartialView" model="icon" />
+        }
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home/index.css" asp-append-version="true" />
 }
