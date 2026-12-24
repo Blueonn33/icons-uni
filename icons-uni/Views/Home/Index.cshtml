@@ -21,10 +21,12 @@
             <img src="~/img/kuchiki.png" class="img-fluid"/>
         </div>
     </div>
-    <div class="row">
+    <div class="row mx-0 bg-dark py-5 g-3 justify-content-center">
         @foreach (var icon in Model)
         {
-            <partial name="_IconPartialView" model="icon"/>
+            <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+                <partial name="_IconPartialView" model="icon" />
+            </div>
         }
     </div>
 </div>
