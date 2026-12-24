@@ -1,0 +1,13 @@
+﻿@model Top3IconsViewModel
+
+<div class="card" style="width: 18rem;">
+    <img class="card-img-top" src="@Model.ImageUrl">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <div>
+            <img src="@Model.UserProfilePic"/>
+            <p>@Model.Username</p>
+        </div>
+        <a href="#" class="btn btn-primary">преглед</a>
+    </div>
+</div>
