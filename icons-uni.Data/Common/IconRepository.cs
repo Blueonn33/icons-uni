@@ -18,6 +18,15 @@ namespace icons_uni.Data.Common
             _userManager = userManager;
         }
 
+        public async Task<IEnumerable<Icon>> GetTop3IconsAsync()
+        {
+            return await _context.Icons
+                .OrderByDescending(i => i.Rating)
+                .Take(3)
+                .Include(i => i.User)
+                .ToListAsync();
+        }
+
         public async Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId)
         {
             var user = await _userManager.FindByIdAsync(userId);
