@@ -5,6 +5,7 @@ namespace icons_uni.Core.Contracts
 {
     public interface IIconService
     {
+        Task<GetTop3IconsResponseData> GetTop3IconsAsync();
         Task<GetAllIconsResponseData> GetAllIconsAsync();
         Task<GetIconWithReviewsResponseData> GetIconWithReviewsByIdAsync(int id);
         Task CreateIconAsync(AddIconRequestData requestData);
