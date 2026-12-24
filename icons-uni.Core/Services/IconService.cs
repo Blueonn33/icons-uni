@@ -55,6 +55,28 @@ namespace icons_uni.Core.Services
             return true;
         }
 
+        public async Task<GetTop3IconsResponseData> GetTop3IconsAsync()
+        {
+            var icons = await iconRepository.GetTop3IconsAsync();
+            var iconsDto = icons.Select(i => new GetIconTop3ResponseData()
+            {
+                Id = i.Id,
+                Title = i.Title,
+                Rating = i.Rating,
+                ImageUrl = i.ImageUrl,
+                UserId = i.UserId,
+                Username = i.User.Name,
+                UserProfilePic = i.User.ProfilePicUrl
+            });
+
+            GetTop3IconsResponseData top3Icons = new GetTop3IconsResponseData()
+            {
+                Top3Icons = iconsDto
+            };
+
+            return top3Icons;
+        }
+
         public async Task<GetAllIconsResponseData> GetAllIconsAsync()
         {
             var icons = await iconRepository.GetAllAsync();
@@ -62,6 +84,7 @@ namespace icons_uni.Core.Services
             {
                 Id = i.Id,
                 Title = i.Title,
+                ImageUrl = i.ImageUrl,
                 UserId = i.UserId,
                 Username = i.User.Name,
                 UserProfilePic = i.User.ProfilePicUrl
@@ -88,6 +111,7 @@ namespace icons_uni.Core.Services
             {
                 Id = icon.Id,
                 Title = icon.Title,
+                ImageUrl = icon.ImageUrl,
                 Description = icon.Description,
                 Rating = icon.Rating,
                 UserId = icon.UserId,
