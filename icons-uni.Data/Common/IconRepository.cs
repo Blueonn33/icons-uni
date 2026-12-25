@@ -42,6 +42,7 @@ namespace icons_uni.Data.Common
             return await _context.Icons
                 .Include(i => i.User)
                 .Include(i => i.Reviews)
+                    .ThenInclude(r => r.User)
                 .FirstOrDefaultAsync(i => i.Id == id);
         }
 
