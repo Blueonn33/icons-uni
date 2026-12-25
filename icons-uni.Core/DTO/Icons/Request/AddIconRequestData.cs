@@ -5,19 +5,14 @@ namespace icons_uni.Core.DTO.Icons.Request
 {
     public class AddIconRequestData
     {
-        public int Id
-        {
-            get; set;
-        }
-
-        [StringLength(IconTitleMaxLength, MinimumLength = IconTitleMinLength, ErrorMessage = "Заглавието трябва да е с дължина между ${2} и ${1} символа")]
+        [StringLength(IconTitleMaxLength, MinimumLength = IconTitleMinLength, ErrorMessage = "Заглавието трябва да е с дължина между {2} и {1} символа")]
         public string Title
         {
             get;
             set;
         } = null!;
 
-        [StringLength(IconDescriptionMaxLength, MinimumLength = IconDescriptionMinLength, ErrorMessage = "Описанието трябва да е с дължина между ${2} и ${1} символа")]
+        [StringLength(IconDescriptionMaxLength, MinimumLength = IconDescriptionMinLength, ErrorMessage = "Описанието трябва да е с дължина между {2} и {1} символа")]
         public string Description
         {
             get;
