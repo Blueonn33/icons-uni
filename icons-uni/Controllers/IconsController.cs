@@ -77,6 +77,8 @@ namespace icons_uni.Controllers
         [HttpGet]
         public async Task<IActionResult> Update(int id)
         {
+            ViewBag.IconId = id;
+
             try
             {
                 var icon = await iconService.GetIconByIdAsync(id);
@@ -118,6 +120,8 @@ namespace icons_uni.Controllers
                 Description = inputModel.Description
             };
 
+            ViewBag.IconId = id;
+
             try
             {
                 await iconService.UpdateIconAsync(id, updateIcon);
@@ -135,6 +139,36 @@ namespace icons_uni.Controllers
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
                 return View(inputModel);
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var userId = GetUserId();
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            try
+            {
+                await iconService.DeleteIconAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return RedirectToAction(nameof(Index));
             }
         }
     }

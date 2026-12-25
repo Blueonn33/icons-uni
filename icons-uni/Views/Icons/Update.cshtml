@@ -29,6 +29,9 @@
             <button type="submit" class="btn btn-primary">Редактирай</button>
         </div>
     </form>
+    <form asp-action="Delete" asp-controller="Icons" method="post" asp-route-id="@ViewBag.IconId" class="d-flex justify-content-center mt-5">
+        <button type="submit" class="btn btn-outline-danger">Изтрий</button>
+    </form>
 </div>
 
 @section Scripts {
