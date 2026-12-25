@@ -23,7 +23,6 @@ namespace icons_uni.Core.Services
 
             var icon = new Icon()
             {
-                Id = requestData.Id,
                 Title = requestData.Title,
                 Description = requestData.Description,
                 ImageUrl = requestData.ImageUrl,
@@ -79,7 +78,7 @@ namespace icons_uni.Core.Services
 
         public async Task<GetAllIconsResponseData> GetAllIconsAsync()
         {
-            var icons = await iconRepository.GetAllAsync();
+            var icons = await iconRepository.GetAllIconsAsync();
             var iconsDto = icons.Select(i => new GetIconResponseData()
             {
                 Id = i.Id,
