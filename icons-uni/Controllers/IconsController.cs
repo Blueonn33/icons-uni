@@ -1,6 +1,7 @@
 ﻿using icons_uni.Core.Contracts;
 using icons_uni.Core.DTO.Icons.Request;
 using icons_uni.Core.ViewModels.Icons;
+using icons_uni.Core.ViewModels.Reviews;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -170,6 +171,37 @@ namespace icons_uni.Controllers
                 ModelState.AddModelError(string.Empty, ex.Message);
                 return RedirectToAction(nameof(Index));
             }
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int id)
+        {
+            var icon = await iconService.GetIconWithReviewsByIdAsync(id);
+
+            if (icon == null)
+            {
+                return NotFound();
+            }
+
+            var model = new IconDetailsViewModel()
+            {
+                Title = icon.Title,
+                Description = icon.Description,
+                ImageUrl = icon.ImageUrl,
+                Rating = icon.Rating.ToString(),
+                Username = icon.Username,
+                UserProfilePic = icon.UserProfilePic,
+                Reviews = icon.Reviews.Reviews.Select(r => new ReviewViewModel()
+                {
+                    Comment = r.Comment,
+                    Rating = r.Rating.ToString(),
+                    UserProfilePic = r.UserProfilePic,
+                    Username = r.Username
+                })
+            };
+
+            return View(model);
         }
     }
 }
