@@ -1,6 +1,5 @@
 ﻿using icons_uni.Data.Common.Interfaces;
 using icons_uni.Data.Models;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace icons_uni.Data.Common
@@ -8,14 +7,10 @@ namespace icons_uni.Data.Common
     public class IconRepository : Repository<Icon>, IIconRepository
     {
         private readonly ApplicationDbContext _context;
-        private readonly UserManager<ApplicationUser> _userManager;
 
-        public IconRepository(
-            ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager) : base(context)
+        public IconRepository(ApplicationDbContext context) : base(context)
         {
             _context = context;
-            _userManager = userManager;
         }
 
         public async Task<IEnumerable<Icon>> GetTop3IconsAsync()
@@ -37,29 +32,24 @@ namespace icons_uni.Data.Common
 
         public async Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId)
         {
-            var user = await _userManager.FindByIdAsync(userId);
-
-            if (user == null)
-            {
-                throw new KeyNotFoundException("Потребителят не е открит");
-            }
-
             return await _context.Icons
                 .Where(i => i.UserId == userId)
                 .ToListAsync();
         }
 
-        public async Task<Icon> GetIconWithReviewsByIdAsync(int id)
+        public async Task<Icon?> GetIconWithReviewsByIdAsync(int id)
         {
-            var icon = await _context.Icons
-                .FindAsync(id);
+            return await _context.Icons
+                .Include(i => i.User)
+                .Include(i => i.Reviews)
+                .FirstOrDefaultAsync(i => i.Id == id);
+        }
 
-            if (icon == null)
-            {
-                throw new KeyNotFoundException("Иконата не е открита");
-            }
-
-            return icon;
+        public async Task<Icon?> GetIconByIdAsync(int id)
+        {
+            return await _context.Icons
+                .Include(i => i.User)
+                .FirstOrDefaultAsync(i => i.Id == id);
         }
     }
 }
