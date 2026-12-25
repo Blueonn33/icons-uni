@@ -15,6 +15,7 @@ namespace icons_uni.Controllers
             var icons = await iconService.GetAllIconsAsync();
             var model = icons.Icons.Select(i => new IconViewModel()
             {
+                Id = i.Id,
                 Title = i.Title,
                 ImageUrl = i.ImageUrl,
                 UserProfilePic = i.UserProfilePic,

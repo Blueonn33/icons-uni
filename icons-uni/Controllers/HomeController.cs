@@ -15,6 +15,7 @@ namespace icons_uni.Controllers
             var top3Icons = await iconService.GetTop3IconsAsync();
             var model = top3Icons.Top3Icons.Select(i => new IconViewModel()
             {
+                Id = i.Id,
                 Title = i.Title,
                 ImageUrl = i.ImageUrl,
                 UserProfilePic = i.UserProfilePic,
