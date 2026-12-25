@@ -7,6 +7,7 @@ namespace icons_uni.Data.Common.Interfaces
         Task<IEnumerable<Icon>> GetTop3IconsAsync();
         Task<IEnumerable<Icon>> GetAllIconsAsync();
         Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId);
-        Task<Icon> GetIconWithReviewsByIdAsync(int id);
+        Task<Icon?> GetIconByIdAsync(int id);
+        Task<Icon?> GetIconWithReviewsByIdAsync(int id);
     }
 }
