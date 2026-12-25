@@ -26,4 +26,8 @@
     <ProjectReference Include="..\icons-uni.Data\icons-uni.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\css\icons\" />
+  </ItemGroup>
+
 </Project>

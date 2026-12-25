@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.WebUtilities;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
+using static icons_uni.Data.Constants.ApplicationConstants;
 
 namespace icons_uni.Areas.Identity.Pages.Account;
 
@@ -69,6 +70,25 @@ public class RegisterModel : PageModel
     /// </summary>
     public class InputModel
     {
+        [Required]
+        [Url]
+        [MaxLength(UserProfilePicUrlMaxLength)]
+        [Display(Name = "ProfilePicUrl")]
+        public string ProfilePicUrl
+        {
+            get;
+            set;
+        } = null!;
+
+        [Required]
+        [StringLength(UserNameMaxLength, MinimumLength = UserNameMinLength)]
+        [Display(Name = "Name")]
+        public string Name
+        {
+            get;
+            set;
+        } = null!;
+
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
@@ -101,7 +121,6 @@ public class RegisterModel : PageModel
         }
     }
 
-
     public async Task OnGetAsync(string? returnUrl = null)
     {
         ReturnUrl = returnUrl;
@@ -118,6 +137,9 @@ public class RegisterModel : PageModel
 
             await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
             await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
+            user.ProfilePicUrl = Input.ProfilePicUrl;
+            user.Name = Input.Name;
+
             var result = await _userManager.CreateAsync(user, Input.Password);
 
             if (result.Succeeded)

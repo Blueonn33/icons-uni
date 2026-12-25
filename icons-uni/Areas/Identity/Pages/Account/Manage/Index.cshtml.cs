@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using static icons_uni.Data.Constants.ApplicationConstants;
 
 namespace icons_uni.Areas.Identity.Pages.Account.Manage;
 
@@ -22,6 +23,12 @@ public class IndexModel : PageModel
         _userManager = userManager;
         _signInManager = signInManager;
     }
+
+    public string CurrentProfilePicUrl
+    {
+        get;
+        set;
+    } = null!;
 
     /// <summary>
     ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -55,6 +62,23 @@ public class IndexModel : PageModel
     /// </summary>
     public class InputModel
     {
+        [Required]
+        [Url]
+        [MaxLength(UserProfilePicUrlMaxLength)]
+        public string ProfilePicUrl
+        {
+            get;
+            set;
+        } = null!;
+
+        [Required]
+        [StringLength(UserNameMaxLength, MinimumLength = UserNameMinLength)]
+        public string Name
+        {
+            get;
+            set;
+        } = null!;
+
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
@@ -73,10 +97,13 @@ public class IndexModel : PageModel
         var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
 
         Username = userName;
+        CurrentProfilePicUrl = user.ProfilePicUrl;
 
         Input = new InputModel
         {
-            PhoneNumber = phoneNumber
+            PhoneNumber = phoneNumber,
+            ProfilePicUrl = user.ProfilePicUrl ?? string.Empty,
+            Name = user.Name ?? string.Empty
         };
     }
 
@@ -112,13 +139,37 @@ public class IndexModel : PageModel
             var setPhoneResult = await _userManager.SetPhoneNumberAsync(user, Input.PhoneNumber);
             if (!setPhoneResult.Succeeded)
             {
-                StatusMessage = "Unexpected error when trying to set phone number.";
+                StatusMessage = "Възникна грешка при обновяване на телефона";
+                return RedirectToPage();
+            }
+        }
+
+        var hasChanges = false;
+
+        if (Input.ProfilePicUrl != user.ProfilePicUrl)
+        {
+            user.ProfilePicUrl = Input.ProfilePicUrl;
+            hasChanges = true;
+        }
+
+        if (Input.Name != user.Name)
+        {
+            user.Name = Input.Name;
+            hasChanges = true;
+        }
+
+        if (hasChanges)
+        {
+            var updateResult = await _userManager.UpdateAsync(user);
+            if (!updateResult.Succeeded)
+            {
+                StatusMessage = "Възникна грешка при обновяването на профила.";
                 return RedirectToPage();
             }
         }
 
         await _signInManager.RefreshSignInAsync(user);
-        StatusMessage = "Your profile has been updated";
+        StatusMessage = "профилът бе обновен";
         return RedirectToPage();
     }
 }

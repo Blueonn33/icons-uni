@@ -12,6 +12,12 @@ namespace icons_uni
     {
         public static void Main(string[] args)
         {
+            // създаваме хеш за паролите
+            //var hasher = new PasswordHasher<ApplicationUser>();
+            //Console.WriteLine(hasher.HashPassword(new ApplicationUser(), "Nozel123!"));
+            //Console.WriteLine(hasher.HashPassword(new ApplicationUser(), "Mimosa123!"));
+            //Console.WriteLine(hasher.HashPassword(new ApplicationUser(), "Nero123!"));
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.

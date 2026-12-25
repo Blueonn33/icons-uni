@@ -1,0 +1,30 @@
+﻿@model AllIconsViewModel
+
+@{
+    ViewData["Title"] = "Икони";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="d-flex justify-content-center mt-3">
+            <a class="btn btn-lg btn-outline-primary" asp-action="Create" asp-controller="Icons">създай</a>
+        </div>
+        @if (Model.Icons.Any())
+        {
+            <div class="my-5 d-flex flex-wrap justify-content-center gap-5">
+                @foreach (var icon in Model.Icons)
+                {
+                    <partial name="_IconPartialView" model="icon"/>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-center text-muted my-5">Няма добавени икони.</p>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home/index.css" asp-append-version="true" />
+}
