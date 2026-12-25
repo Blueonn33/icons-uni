@@ -84,6 +84,7 @@ namespace icons_uni.Core.Services
                 Id = i.Id,
                 Title = i.Title,
                 ImageUrl = i.ImageUrl,
+                Description = i.Description,
                 UserId = i.UserId,
                 Username = i.User.Name,
                 UserProfilePic = i.User.ProfilePicUrl
@@ -92,6 +93,29 @@ namespace icons_uni.Core.Services
             GetAllIconsResponseData data = new GetAllIconsResponseData()
             {
                 Icons = iconsDto
+            };
+
+            return data;
+        }
+
+        public async Task<GetIconResponseData> GetIconByIdAsync(int id)
+        {
+            var icon = await iconRepository.GetByIdAsync(id);
+
+            if (icon == null)
+            {
+                throw new KeyNotFoundException("Иконата не е открита");
+            }
+
+            GetIconResponseData data = new GetIconResponseData()
+            {
+                Id = icon.Id,
+                Title = icon.Title,
+                Description = icon.Description,
+                ImageUrl = icon.ImageUrl,
+                UserId = icon.UserId,
+                UserProfilePic = icon.User?.ProfilePicUrl ?? string.Empty,
+                Username = icon.User?.Name ?? string.Empty
             };
 
             return data;
