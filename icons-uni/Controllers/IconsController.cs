@@ -73,5 +73,69 @@ namespace icons_uni.Controllers
                 return View(inputModel);
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Update(int id)
+        {
+            try
+            {
+                var icon = await iconService.GetIconByIdAsync(id);
+
+                var model = new AddIconInputModel
+                {
+                    ImageUrl = icon.ImageUrl,
+                    Title = icon.Title,
+                    Description = icon.Description
+                };
+
+                return View(model);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Update(int id, AddIconInputModel inputModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(inputModel);
+            }
+
+            var userId = GetUserId();
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            var updateIcon = new UpdateIconRequestData
+            {
+                ImageUrl = inputModel.ImageUrl,
+                Title = inputModel.Title,
+                Description = inputModel.Description
+            };
+
+            try
+            {
+                await iconService.UpdateIconAsync(id, updateIcon);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(inputModel);
+            }
+        }
     }
 }
