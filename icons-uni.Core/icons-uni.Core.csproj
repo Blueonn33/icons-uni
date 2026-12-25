@@ -8,11 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\icons-uni.Data\icons-uni.Data.csproj" />
+    <Compile Remove="DTO\Reviews\Request\**" />
+    <EmbeddedResource Remove="DTO\Reviews\Request\**" />
+    <None Remove="DTO\Reviews\Request\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\Reviews\Request\" />
+    <ProjectReference Include="..\icons-uni.Data\icons-uni.Data.csproj" />
   </ItemGroup>
 
 </Project>
