@@ -13,7 +13,7 @@ namespace icons_uni.Controllers
         public async Task<IActionResult> Index()
         {
             var top3Icons = await iconService.GetTop3IconsAsync();
-            var model = top3Icons.Top3Icons.Select(i => new Top3IconsViewModel()
+            var model = top3Icons.Top3Icons.Select(i => new IconViewModel()
             {
                 Title = i.Title,
                 ImageUrl = i.ImageUrl,
