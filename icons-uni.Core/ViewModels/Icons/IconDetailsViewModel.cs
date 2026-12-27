@@ -4,6 +4,11 @@ namespace icons_uni.Core.ViewModels.Icons
 {
     public class IconDetailsViewModel
     {
+        public int Id
+        {
+            get; set;
+        }
+
         public string Title
         {
             get;
