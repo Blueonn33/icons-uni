@@ -20,18 +20,9 @@ namespace icons_uni.Core.ViewModels.Reviews
             set;
         }
 
-        [Required]
-        public string UserProfilePic
+        public int IconId
         {
-            get;
-            set;
-        } = null!;
-
-        [Required]
-        public string Username
-        {
-            get;
-            set;
-        } = null!;
+            get; set;
+        }
     }
 }
