@@ -8,13 +8,13 @@ namespace icons_uni.Controllers
     public class ReviewsController(IReviewService reviewService) : BaseController
     {
         [HttpPost]
-        public async Task<IActionResult> Create([FromRoute] int icondId, AddReviewInputModel inputModel)
+        public async Task<IActionResult> Create(AddReviewInputModel inputModel)
         {
             if (!ModelState.IsValid)
             {
                 return RedirectToAction("Details", "Icons", new
                 {
-                    id = icondId
+                    id = inputModel.IconId
                 });
             }
 
@@ -22,10 +22,8 @@ namespace icons_uni.Controllers
             {
                 Comment = inputModel.Comment,
                 Rating = inputModel.Rating,
-                UserProfilePic = inputModel.UserProfilePic,
-                Username = inputModel.Username,
                 UserId = GetUserId()!,
-                IconId = icondId
+                IconId = inputModel.IconId
             };
 
             try
@@ -33,7 +31,7 @@ namespace icons_uni.Controllers
                 await reviewService.CreateReviewAsync(review);
                 return RedirectToAction("Details", "Icons", new
                 {
-                    id = icondId
+                    id = inputModel.IconId
                 });
             }
             catch (KeyNotFoundException ex)
@@ -42,10 +40,10 @@ namespace icons_uni.Controllers
             }
             catch (InvalidOperationException ex)
             {
-                ModelState.AddModelError(string.Empty, ex.Message);
+                TempData["Error"] = ex.Message;
                 return RedirectToAction("Details", "Icons", new
                 {
-                    id = icondId
+                    id = inputModel.IconId
                 });
             }
         }
