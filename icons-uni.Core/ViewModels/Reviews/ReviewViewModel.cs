@@ -25,5 +25,10 @@
             get;
             set;
         } = null!;
+
+        public int IconId
+        {
+            get; set;
+        }
     }
 }
