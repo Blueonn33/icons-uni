@@ -177,31 +177,35 @@ namespace icons_uni.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
-            var icon = await iconService.GetIconWithReviewsByIdAsync(id);
+            try
+            {
+                var icon = await iconService.GetIconWithReviewsByIdAsync(id);
 
-            if (icon == null)
+                var model = new IconDetailsViewModel()
+                {
+                    Id = icon.Id,
+                    Title = icon.Title,
+                    Description = icon.Description,
+                    ImageUrl = icon.ImageUrl,
+                    Rating = icon.Rating.ToString(),
+                    Username = icon.Username,
+                    UserProfilePic = icon.UserProfilePic,
+                    Reviews = icon.Reviews.Reviews.Select(r => new ReviewViewModel()
+                    {
+                        Comment = r.Comment,
+                        Rating = r.Rating.ToString(),
+                        UserProfilePic = r.UserProfilePic,
+                        Username = r.Username,
+                        IconId = r.IconId,
+                    })
+                };
+
+                return View(model);
+            }
+            catch (KeyNotFoundException)
             {
                 return NotFound();
             }
-
-            var model = new IconDetailsViewModel()
-            {
-                Title = icon.Title,
-                Description = icon.Description,
-                ImageUrl = icon.ImageUrl,
-                Rating = icon.Rating.ToString(),
-                Username = icon.Username,
-                UserProfilePic = icon.UserProfilePic,
-                Reviews = icon.Reviews.Reviews.Select(r => new ReviewViewModel()
-                {
-                    Comment = r.Comment,
-                    Rating = r.Rating.ToString(),
-                    UserProfilePic = r.UserProfilePic,
-                    Username = r.Username
-                })
-            };
-
-            return View(model);
         }
     }
 }
