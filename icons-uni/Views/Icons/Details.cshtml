@@ -1,10 +1,11 @@
-﻿@model IconDetailsViewModel
+﻿@using System.Collections
+@model IconDetailsViewModel
 
 @{
     ViewData["Title"] = "Детайли";
 }
 
-<div class="container">
+<div class="container pb-5">
     <div class="row mt-5">
         <div class="col-3">
             <img src="@Model.ImageUrl" class="img-fluid rounded"/>
@@ -19,8 +20,11 @@
             </div>
         </div>
     </div>
+    <partial name="_CreateReviewPartial" model="new AddReviewInputModel { IconId = Model.Id }" />
+    <partial name="_ReviewsPartial" model="Model.Reviews"/>
 </div>
 
 @section Styles {
     <link rel="stylesheet" href="~/css/icons/details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/reviews/index.css" asp-append-version="true" />
 }
