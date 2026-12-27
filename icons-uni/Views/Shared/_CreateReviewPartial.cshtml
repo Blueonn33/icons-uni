@@ -1,0 +1,39 @@
+﻿@using icons_uni.Data.Enums
+@model AddReviewInputModel
+
+<div class="my-5 border border-black border-1 rounded-2 p-3">
+    <form asp-action="Create" asp-controller="Reviews" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="IconId"/>
+
+        <div class="mb-3 form-floating">
+            <input asp-for="Comment" class="form-control"/>
+            <label asp-for="Comment">Коментар</label>
+            <span asp-validation-for="Comment" class="text-danger"></span>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Rating" id="rating1" value="@ReviewRatingEnum.Bad">
+            <label class="form-check-label" for="rating1">Зле</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Rating" id="rating2" value="@ReviewRatingEnum.Mid">
+            <label class="form-check-label" for="rating2">Става</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Rating" id="rating3" value="@ReviewRatingEnum.Good">
+            <label class="form-check-label" for="rating3">Добре</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Rating" id="rating4" value="@ReviewRatingEnum.VeryGood">
+            <label class="form-check-label" for="rating4">Много добре</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Rating" id="rating5" value="@ReviewRatingEnum.Excellent">
+            <label class="form-check-label" for="rating5">Отлично</label>
+        </div>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-secondary">Запази</button>
+        </div>
+    </form>
+</div>
