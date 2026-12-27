@@ -1,0 +1,30 @@
+﻿@using System.Collections
+@model IconDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли";
+}
+
+<div class="container pb-5">
+    <div class="row mt-5">
+        <div class="col-3">
+            <img src="@Model.ImageUrl" class="img-fluid rounded"/>
+        </div>
+        <div class="col-9">
+            <p class="lead fs-3 text-primary">@Model.Title</p>
+            <p class="fs-5"><span class="text-primary">Описание:</span> @Model.Description</p>
+            <p class="fs-5"><span class="text-primary">Оценка:</span> @Model.Rating</p>
+            <div class="d-flex align-items-center">
+                <img src="@Model.UserProfilePic" class="icon-user-pic rounded-circle"/>
+                <p class="m-0 ps-3">@Model.Username</p>
+            </div>
+        </div>
+    </div>
+    <partial name="_CreateReviewPartial" model="new AddReviewInputModel { IconId = Model.Id }" />
+    <partial name="_ReviewsPartial" model="Model.Reviews"/>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/icons/details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/reviews/index.css" asp-append-version="true" />
+}

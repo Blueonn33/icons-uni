@@ -30,5 +30,19 @@ namespace icons_uni.Core.DTO.Reviews.Request
             get;
             set;
         } = null!;
+
+        [Required]
+        public string UserProfilePic
+        {
+            get;
+            set;
+        } = null!;
+
+        [Required]
+        public string Username
+        {
+            get;
+            set;
+        } = null!;
     }
 }

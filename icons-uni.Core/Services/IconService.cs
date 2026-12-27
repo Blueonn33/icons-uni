@@ -123,14 +123,25 @@ namespace icons_uni.Core.Services
 
         public async Task<GetIconWithReviewsResponseData> GetIconWithReviewsByIdAsync(int id)
         {
-            var icon = await iconRepository.GetByIdAsync(id);
+            var icon = await iconRepository.GetIconWithReviewsByIdAsync(id);
 
             if (icon == null)
             {
                 throw new KeyNotFoundException("Иконата не е открита");
             }
 
-            GetIconWithReviewsResponseData data = new GetIconWithReviewsResponseData()
+            var reviewsList = icon.Reviews.Select(r => new GetReviewResponseData
+            {
+                Id = r.Id,
+                Comment = r.Comment,
+                Rating = r.Rating,
+                IconId = r.IconId,
+                UserId = r.UserId,
+                Username = r.User?.Name ?? string.Empty,
+                UserProfilePic = r.User?.ProfilePicUrl ?? string.Empty
+            }).ToList();
+
+            GetIconWithReviewsResponseData data = new GetIconWithReviewsResponseData
             {
                 Id = icon.Id,
                 Title = icon.Title,
@@ -138,18 +149,12 @@ namespace icons_uni.Core.Services
                 Description = icon.Description,
                 Rating = icon.Rating,
                 UserId = icon.UserId,
-                Username = icon.User.Name,
-                UserProfilePic = icon.User.ProfilePicUrl,
-                Reviews = (GetAllReviewsResponseData)icon.Reviews.Select(r => new GetReviewResponseData()
+                Username = icon.User?.Name ?? string.Empty,
+                UserProfilePic = icon.User?.ProfilePicUrl ?? string.Empty,
+                Reviews = new GetAllReviewsResponseData
                 {
-                    Id = r.Id,
-                    Comment = r.Comment,
-                    Review = r.Rating,
-                    IconId = r.IconId,
-                    UserId = r.UserId,
-                    Username = r.User.Name,
-                    UserProfilePic = r.User.ProfilePicUrl
-                })
+                    Reviews = reviewsList
+                }
             };
 
             return data;

@@ -1,0 +1,20 @@
+﻿@model IEnumerable<ReviewViewModel>
+
+<div class="container">
+    @foreach (var review in Model)
+    {
+        <div class="border border-3 border-primary-subtle rounded-2 p-2 mb-3">
+            <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="@review.UserProfilePic" class="review-user-pic rounded-circle"/>
+                    <p class="mb-0">@review.Username</p>
+                </div>
+                <small>Оценка: @review.Rating</small>
+            </div>
+            <hr />
+            <div>
+                <p class="lead">@review.Comment</p>
+            </div>
+        </div>
+    }
+</div>
