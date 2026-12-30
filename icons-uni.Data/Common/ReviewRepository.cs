@@ -1,15 +1,17 @@
 ﻿using icons_uni.Data.Common.Interfaces;
 using icons_uni.Data.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace icons_uni.Data.Common
 {
-    public class ReviewRepository : Repository<Review>, IReviewRepository
+    public class ReviewRepository(ApplicationDbContext context) : Repository<Review>(context), IReviewRepository
     {
-        private readonly ApplicationDbContext _context;
-
-        public ReviewRepository(ApplicationDbContext context) : base(context)
+        public async Task<IEnumerable<Review>> GetAllByIconIdAsync(int iconId)
         {
-            _context = context;
+            return await context.Reviews
+                .Where(r => r.IconId == iconId)
+                .Include(r => r.User)
+                .ToListAsync();
         }
     }
 }

@@ -8,8 +8,6 @@ namespace icons_uni.Data.EntityTypeConfigurations
     {
         public void Configure(EntityTypeBuilder<ApplicationUser> builder)
         {
-            List<ApplicationUser> users = new List<ApplicationUser>();
-
             // води до създаване на нов хеш при всяка миграция
             //var hasher = new PasswordHasher<ApplicationUser>();
             //user.PasswordHash = hasher.HashPassword(user, "Pass123!");
@@ -59,8 +57,7 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 PasswordHash = "AQAAAAIAAYagAAAAEF+cmX36d6mH5SlI9JyEnzR+Bd2Ics1onJ6fugnKCfJnbRy69QrJ7+FCMpVSEoJfCw=="
             };
 
-            users.AddRange(user1, user2, user3);
-            builder.HasData(users);
+            builder.HasData(user1, user2, user3);
 
             builder.HasMany(u => u.Icons)
                 .WithOne(i => i.User)

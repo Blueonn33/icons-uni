@@ -26,4 +26,8 @@
     <ProjectReference Include="..\icons-uni.Data\icons-uni.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Views\Shared\" />
+  </ItemGroup>
+
 </Project>

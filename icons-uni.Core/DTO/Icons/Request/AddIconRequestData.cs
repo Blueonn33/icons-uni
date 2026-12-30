@@ -22,6 +22,7 @@ namespace icons_uni.Core.DTO.Icons.Request
         } = null!;
 
         [Required]
+        [Url]
         [MaxLength(IconImageUrlMaxLength)]
         public string ImageUrl
         {

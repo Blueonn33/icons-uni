@@ -7,14 +7,14 @@ namespace icons_uni.Core.DTO.Reviews.Request
     public class AddReviewRequestData
     {
         [Required]
-        [StringLength(ReviewCommentMaxLength, MinimumLength = ReviewCommentMinLength, ErrorMessage = "Коментарът трябва да е между ${2} и ${1} символа")]
+        [StringLength(ReviewCommentMaxLength, MinimumLength = ReviewCommentMinLength, ErrorMessage = "Коментарът трябва да е между {2} и {1} символа")]
         public string Comment
         {
             get;
             set;
         } = null!;
 
-        [Required]
+        [EnumDataType(typeof(ReviewRatingEnum))]
         public ReviewRatingEnum Rating
         {
             get; set;
@@ -25,21 +25,8 @@ namespace icons_uni.Core.DTO.Reviews.Request
             get; set;
         }
 
+        [Required]
         public string UserId
-        {
-            get;
-            set;
-        } = null!;
-
-        [Required]
-        public string UserProfilePic
-        {
-            get;
-            set;
-        } = null!;
-
-        [Required]
-        public string Username
         {
             get;
             set;

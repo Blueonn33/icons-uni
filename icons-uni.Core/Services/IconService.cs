@@ -85,6 +85,7 @@ namespace icons_uni.Core.Services
                 Title = i.Title,
                 ImageUrl = i.ImageUrl,
                 Description = i.Description,
+                Rating = i.Rating,
                 UserId = i.UserId,
                 Username = i.User.Name,
                 UserProfilePic = i.User.ProfilePicUrl
@@ -98,13 +99,13 @@ namespace icons_uni.Core.Services
             return data;
         }
 
-        public async Task<GetIconResponseData> GetIconByIdAsync(int id)
+        public async Task<GetIconResponseData?> GetIconByIdAsync(int id)
         {
-            var icon = await iconRepository.GetByIdAsync(id);
+            var icon = await iconRepository.GetIconByIdAsync(id);
 
             if (icon == null)
             {
-                throw new KeyNotFoundException("Иконата не е открита");
+                return null;
             }
 
             GetIconResponseData data = new GetIconResponseData()
@@ -113,6 +114,7 @@ namespace icons_uni.Core.Services
                 Title = icon.Title,
                 Description = icon.Description,
                 ImageUrl = icon.ImageUrl,
+                Rating = icon.Rating,
                 UserId = icon.UserId,
                 UserProfilePic = icon.User?.ProfilePicUrl ?? string.Empty,
                 Username = icon.User?.Name ?? string.Empty
@@ -121,13 +123,13 @@ namespace icons_uni.Core.Services
             return data;
         }
 
-        public async Task<GetIconWithReviewsResponseData> GetIconWithReviewsByIdAsync(int id)
+        public async Task<GetIconWithReviewsResponseData?> GetIconWithReviewsByIdAsync(int id)
         {
             var icon = await iconRepository.GetIconWithReviewsByIdAsync(id);
 
             if (icon == null)
             {
-                throw new KeyNotFoundException("Иконата не е открита");
+                return null;
             }
 
             var reviewsList = icon.Reviews.Select(r => new GetReviewResponseData
