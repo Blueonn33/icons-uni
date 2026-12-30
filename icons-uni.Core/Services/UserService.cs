@@ -9,22 +9,25 @@ namespace icons_uni.Core.Services
 {
     public class UserService(UserManager<ApplicationUser> userManager) : IUserService
     {
-        public async Task DeleteUserAsync(string id)
+        public async Task<bool> DeleteUserAsync(string id)
         {
             var user = await userManager.FindByIdAsync(id);
 
             if (user == null)
             {
-                throw new KeyNotFoundException("Потребителят не е открит");
+                return false;
             }
 
             user.IsDeleted = true;
             await userManager.UpdateAsync(user);
+
+            return true;
         }
 
         public async Task<IEnumerable<UserViewModel>> GetAllUsersAsync()
         {
             var users = await userManager.Users
+                .Where(u => !u.IsDeleted)
                 .OrderBy(u => u.Email)
                 .ToListAsync();
 
@@ -32,11 +35,6 @@ namespace icons_uni.Core.Services
 
             foreach (var user in users)
             {
-                if (user.IsDeleted)
-                {
-                    continue;
-                }
-
                 var roles = await userManager.GetRolesAsync(user);
 
                 result.Add(new UserViewModel()
@@ -44,7 +42,6 @@ namespace icons_uni.Core.Services
                     Id = user.Id,
                     Name = user.Name,
                     Email = user.Email!,
-                    IsDeleted = user.IsDeleted,
                     Roles = roles
                 });
             }
