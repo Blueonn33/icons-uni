@@ -218,6 +218,9 @@ namespace icons_uni.Data.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -281,6 +284,7 @@ namespace icons_uni.Data.Migrations
                             ConcurrencyStamp = "admin-con-stamp",
                             Email = "nozell@gmail.com",
                             EmailConfirmed = true,
+                            IsDeleted = false,
                             LockoutEnabled = false,
                             Name = "Nozel Silva",
                             NormalizedEmail = "NOZELL@GMAIL.COM",
@@ -299,6 +303,7 @@ namespace icons_uni.Data.Migrations
                             ConcurrencyStamp = "mod-con-stamp",
                             Email = "mvermillion1@gmail.com",
                             EmailConfirmed = true,
+                            IsDeleted = false,
                             LockoutEnabled = false,
                             Name = "Mimosa Vermillion",
                             NormalizedEmail = "MVERMILLION1@GMAIL.COM",
@@ -317,6 +322,7 @@ namespace icons_uni.Data.Migrations
                             ConcurrencyStamp = "user-con-stamp",
                             Email = "nerozero@gmail.com",
                             EmailConfirmed = true,
+                            IsDeleted = false,
                             LockoutEnabled = false,
                             Name = "Secre Swallowtail",
                             NormalizedEmail = "NEROZERO@GMAIL.COM",
