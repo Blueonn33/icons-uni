@@ -3,13 +3,7 @@ using icons_uni.Data.Models;
 
 namespace icons_uni.Data.Common
 {
-    public class ReviewRepository : Repository<Review>, IReviewRepository
+    public class ReviewRepository(ApplicationDbContext context) : Repository<Review>(context), IReviewRepository
     {
-        private readonly ApplicationDbContext _context;
-
-        public ReviewRepository(ApplicationDbContext context) : base(context)
-        {
-            _context = context;
-        }
     }
 }
