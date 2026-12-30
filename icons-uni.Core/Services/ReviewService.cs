@@ -14,7 +14,7 @@ namespace icons_uni.Core.Services
     {
         public async Task CreateReviewAsync(AddReviewRequestData requestData)
         {
-            var icon = await iconRepository.GetByIdAsync(requestData.IconId);
+            var icon = await iconRepository.GetIconWithReviewsByIdAsync(requestData.IconId);
 
             if (icon == null)
             {
@@ -35,6 +35,12 @@ namespace icons_uni.Core.Services
                 UserId = requestData.UserId,
                 Rating = requestData.Rating
             };
+
+            var totalCount = icon.Reviews.Count + 1;
+            var totalSum = icon.Reviews.Sum(r => (decimal)r.Rating) + (decimal)requestData.Rating;
+            icon.Rating = totalSum / totalCount;
+
+            iconRepository.Update(icon);
 
             await reviewRepository.AddAsync(review);
             await reviewRepository.SaveAsync();
