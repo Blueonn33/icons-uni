@@ -371,7 +371,7 @@ namespace icons_uni.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Icons");
+                    b.ToTable("Icons", (string)null);
 
                     b.HasData(
                         new
@@ -432,7 +432,7 @@ namespace icons_uni.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", (string)null);
 
                     b.HasData(
                         new
