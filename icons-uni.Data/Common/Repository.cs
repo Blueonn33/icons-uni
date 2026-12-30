@@ -5,7 +5,7 @@ namespace icons_uni.Data.Common
 {
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : class, IEntity
     {
-        private readonly ApplicationDbContext _context;
+        protected readonly ApplicationDbContext _context;
         private readonly DbSet<TEntity> _set;
 
         public Repository(ApplicationDbContext context)
@@ -29,16 +29,9 @@ namespace icons_uni.Data.Common
             return await _set.ToListAsync();
         }
 
-        public async Task<TEntity> GetByIdAsync(int id)
+        public async Task<TEntity?> GetByIdAsync(int id)
         {
-            var entity = await _set.FindAsync(id);
-
-            if (entity == null)
-            {
-                throw new KeyNotFoundException($"Модел {typeof(TEntity).Name} с Id {id} не е открит");
-            }
-
-            return entity;
+            return await _set.FindAsync(id);
         }
 
         public async Task SaveAsync()
