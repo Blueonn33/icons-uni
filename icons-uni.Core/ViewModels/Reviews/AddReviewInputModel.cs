@@ -7,13 +7,14 @@ namespace icons_uni.Core.ViewModels.Reviews
     public class AddReviewInputModel
     {
         [Required]
-        [StringLength(ReviewCommentMaxLength, MinimumLength = ReviewCommentMinLength, ErrorMessage = "Дължината на оценката трябва да е между {2} и {1} символа")]
+        [StringLength(ReviewCommentMaxLength, MinimumLength = ReviewCommentMinLength, ErrorMessage = "Дължината на коментара трябва да е между {2} и {1} символа")]
         public string Comment
         {
             get;
             set;
         } = null!;
 
+        [EnumDataType(typeof(ReviewRatingEnum))]
         public ReviewRatingEnum Rating
         {
             get;
