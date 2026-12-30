@@ -1,0 +1,34 @@
+﻿@model AllUsersViewModel
+
+@{
+    ViewData["Title"] = "Потребители";
+    int counter = 1;
+}
+
+<table class="table container mt-5">
+    <thead>
+    <tr>
+        <th scope="col">#</th>
+        <th scope="col">име</th>
+        <th scope="col">e-mail</th>
+        <th scope="col">роли</th>
+        <th scope="col"></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr>
+            <th scope="row">@(counter++)</th>
+            <td>@user.Name</td>
+            <td>@user.Email</td>
+            <td>@string.Join(", ", user.Roles)</td>
+            <td>
+                <form asp-action="DeleteUser" asp-controller="Home" asp-area="Admin" method="post" asp-route-id="@user.Id">
+                    <button class="btn btn-danger" type="submit" onclick="alert('Сигурен ли си')">премахни</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
