@@ -4,18 +4,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace icons_uni.Data.Common
 {
-    public class IconRepository : Repository<Icon>, IIconRepository
+    public class IconRepository(ApplicationDbContext context) : Repository<Icon>(context), IIconRepository
     {
-        private readonly ApplicationDbContext _context;
-
-        public IconRepository(ApplicationDbContext context) : base(context)
-        {
-            _context = context;
-        }
-
         public async Task<IEnumerable<Icon>> GetTop3IconsAsync()
         {
             return await _context.Icons
+                .AsNoTracking()
                 .OrderByDescending(i => i.Rating)
                 .Take(3)
                 .Include(i => i.User)
@@ -25,6 +19,7 @@ namespace icons_uni.Data.Common
         public async Task<IEnumerable<Icon>> GetAllIconsAsync()
         {
             return await _context.Icons
+                .AsNoTracking()
                 .OrderByDescending(i => i.Id)
                 .Include(i => i.User)
                 .ToListAsync();
@@ -33,6 +28,7 @@ namespace icons_uni.Data.Common
         public async Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId)
         {
             return await _context.Icons
+                .Include(i => i.User)
                 .Where(i => i.UserId == userId)
                 .ToListAsync();
         }
