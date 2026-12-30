@@ -5,6 +5,6 @@ namespace icons_uni.Core.Contracts
     public interface IUserService
     {
         Task<IEnumerable<UserViewModel>> GetAllUsersAsync();
-        Task DeleteUserAsync(string id);
+        Task<bool> DeleteUserAsync(string id);
     }
 }
