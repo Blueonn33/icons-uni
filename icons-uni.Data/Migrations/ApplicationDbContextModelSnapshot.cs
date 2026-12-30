@@ -355,7 +355,8 @@ namespace icons_uni.Data.Migrations
                         .HasColumnType("nvarchar(2048)");
 
                     b.Property<decimal>("Rating")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(3, 2)
+                        .HasColumnType("decimal(3,2)");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -388,7 +389,7 @@ namespace icons_uni.Data.Migrations
                             Description = "Byakuya Kuchiki (朽木 白哉, Kuchiki Byakuya) is the 28th head of the Kuchiki Clan, one of the four great noble houses in Soul Society. A Shinigami, he is also the captain of the 6th Division in the Gotei 13. His incumbent lieutenant is Renji Abarai, promoted after the retirement of Ginjirō Shirogane",
                             ImageUrl = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pfps.gg%2Fpfps%2F3724-byakuya-kuchiki-profile-icon.png&f=1&nofb=1&ipt=f8c01abe802c011b301edc0492f6c2a27c66481c43f2807c4b100237cad32d4c&ipo=images",
                             Rating = 4.0m,
-                            Title = "Buyakuya Kuchiki",
+                            Title = "Byakuya Kuchiki",
                             UserId = "157dae29-a8cb-4f8a-a7a4-bc16a51c3cfb"
                         },
                         new
