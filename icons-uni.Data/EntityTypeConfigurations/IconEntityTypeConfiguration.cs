@@ -24,7 +24,7 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 new Icon
                 {
                     Id = 2,
-                    Title = "Buyakuya Kuchiki",
+                    Title = "Byakuya Kuchiki",
                     ImageUrl =
                         "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pfps.gg%2Fpfps%2F3724-byakuya-kuchiki-profile-icon.png&f=1&nofb=1&ipt=f8c01abe802c011b301edc0492f6c2a27c66481c43f2807c4b100237cad32d4c&ipo=images",
                     Description =
@@ -51,6 +51,9 @@ namespace icons_uni.Data.EntityTypeConfigurations
                 .WithOne(r => r.Icon)
                 .HasForeignKey(r => r.IconId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Property(i => i.Rating)
+                .HasPrecision(3, 2);
         }
     }
 }
