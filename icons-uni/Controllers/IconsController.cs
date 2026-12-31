@@ -62,6 +62,7 @@ namespace icons_uni.Controllers
             try
             {
                 await iconService.CreateIconAsync(icon);
+                TempData["Success"] = "Иконата беше създадена успешно!";
                 return RedirectToAction(nameof(Index));
             }
             catch (KeyNotFoundException ex)
@@ -102,16 +103,11 @@ namespace icons_uni.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(int id, AddIconInputModel inputModel)
         {
+            ViewBag.IconId = id;
+
             if (!ModelState.IsValid)
             {
                 return View(inputModel);
-            }
-
-            var userId = GetUserId();
-
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Unauthorized();
             }
 
             var updateIcon = new UpdateIconRequestData
@@ -121,56 +117,25 @@ namespace icons_uni.Controllers
                 Description = inputModel.Description
             };
 
-            ViewBag.IconId = id;
-
-            try
-            {
-                await iconService.UpdateIconAsync(id, updateIcon);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (KeyNotFoundException)
+            var updated = await iconService.UpdateIconAsync(id, updateIcon);
+            if (!updated)
             {
                 return NotFound();
             }
-            catch (UnauthorizedAccessException)
-            {
-                return Forbid();
-            }
-            catch (InvalidOperationException ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
-                return View(inputModel);
-            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            var userId = GetUserId();
-
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Unauthorized();
-            }
-
-            try
-            {
-                await iconService.DeleteIconAsync(id);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (KeyNotFoundException)
+            var deleted = await iconService.DeleteIconAsync(id);
+            if (!deleted)
             {
                 return NotFound();
             }
-            catch (UnauthorizedAccessException)
-            {
-                return Forbid();
-            }
-            catch (InvalidOperationException ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
-                return RedirectToAction(nameof(Index));
-            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
