@@ -12,17 +12,25 @@ namespace icons_uni.Controllers
         {
             if (!ModelState.IsValid)
             {
+                TempData["Error"] = "Моля, попълнете коректно коментара и оценката.";
                 return RedirectToAction("Details", "Icons", new
                 {
                     id = inputModel.IconId
                 });
             }
 
+            var userId = GetUserId();
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
             var review = new AddReviewRequestData()
             {
                 Comment = inputModel.Comment,
                 Rating = inputModel.Rating,
-                UserId = GetUserId()!,
+                UserId = userId,
                 IconId = inputModel.IconId
             };
 
