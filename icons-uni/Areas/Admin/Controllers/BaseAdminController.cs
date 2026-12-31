@@ -6,6 +6,7 @@ namespace icons_uni.Areas.Admin.Controllers
 {
     [Area("Admin")]
     [Authorize(Roles = Roles.Admin)]
+    [AutoValidateAntiforgeryToken]
     public abstract class BaseAdminController : Controller
     {
     }
