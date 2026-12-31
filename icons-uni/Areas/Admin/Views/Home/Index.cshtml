@@ -25,7 +25,7 @@
             <td>@string.Join(", ", user.Roles)</td>
             <td>
                 <form asp-action="DeleteUser" asp-controller="Home" asp-area="Admin" method="post" asp-route-id="@user.Id">
-                    <button class="btn btn-danger" type="submit" onclick="alert('Сигурен ли си')">премахни</button>
+                        <button class="btn btn-danger" type="submit" onclick="return confirm('Наистина ли?')">премахни</button>
                 </form>
             </td>
         </tr>
