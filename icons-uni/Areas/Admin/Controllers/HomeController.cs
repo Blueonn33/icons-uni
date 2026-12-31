@@ -22,7 +22,13 @@ namespace icons_uni.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> DeleteUser(string id)
         {
-            await userService.DeleteUserAsync(id);
+            var deleted = await userService.DeleteUserAsync(id);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }
